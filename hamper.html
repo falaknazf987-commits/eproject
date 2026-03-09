@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Hampers — London Bakers & Sweets</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="shortcut icon" href="logo.png" type="image/x-icon">
+    <style>
+        :root {
+            --pink: #ffb7c5;
+            --gold: #c5a059;
+            --brown: #3d2b1f;
+            --cream: #fff9f5;
+            --warm-white: #fffdf9;
+            --muted: #7a6457;
+            --glass: rgba(255,253,249,0.93);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Cormorant Garamond', serif; background: var(--cream); color: var(--brown); overflow-x: hidden; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--cream); }
+        ::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 10px; }
+
+        /* ─── NAV ─── */
+        nav { position: fixed; top: 0; width: 100%; height: 85px; background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: flex; justify-content: space-between; align-items: center; padding: 0 7%; z-index: 1000; border-bottom: 1px solid rgba(197,160,89,0.15); transition: box-shadow 0.3s; }
+        nav.scrolled { box-shadow: 0 4px 30px rgba(61,43,31,0.08); }
+        .logo { font-family: 'Great Vibes', cursive; font-size: 2.2rem; color: var(--gold); text-decoration: none; letter-spacing: 1px; }
+        .nav-links { display: flex; list-style: none; gap: 28px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--brown); font-family: 'Cormorant Garamond', serif; font-size: 0.88rem; letter-spacing: 2px; text-transform: uppercase; position: relative; transition: color 0.3s; }
+        .nav-links a::after { content: ''; position: absolute; left: 0; bottom: -5px; width: 0%; height: 1px; background: var(--gold); transition: width 0.35s ease; }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a.active { color: var(--gold); }
+        .nav-links a.active::after { width: 100%; }
+        .dropdown { position: relative; }
+        .dropdown-menu { position: absolute; top: calc(100% + 15px); left: 0; background: var(--warm-white); min-width: 210px; border: 1px solid rgba(197,160,89,0.2); border-radius: 8px; padding: 10px 0; list-style: none; opacity: 0; visibility: hidden; transform: translateY(10px); transition: 0.35s cubic-bezier(0.165,0.84,0.44,1); box-shadow: 0 20px 50px rgba(61,43,31,0.1); }
+        .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-menu li a { display: block; padding: 11px 22px; font-size: 0.85rem; letter-spacing: 1px; transition: 0.25s; }
+        .dropdown-menu li a:hover { color: var(--gold); padding-left: 28px; background: rgba(255,183,197,0.06); }
+
+        /* ─── HERO ─── */
+        .page-hero { height: 360px; display: flex; align-items: flex-end; padding: 0 7% 60px; background: linear-gradient(to bottom, rgba(255,249,245,0) 0%, rgba(255,249,245,0.88) 100%), url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=1400') center/cover no-repeat; margin-top: 85px; position: relative; }
+        .page-hero::before { content: ''; position: absolute; inset: 0; background: rgba(255,249,245,0.22); }
+        .page-hero-content { position: relative; z-index: 2; }
+        .page-hero-content .eyebrow { font-size: 0.78rem; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+        .page-hero-content h1 { font-family: 'Playfair Display', serif; font-size: 3.8rem; font-weight: 400; line-height: 1.1; color: var(--brown); }
+        .page-hero-content h1 em { color: var(--pink); font-style: italic; }
+        .page-hero-content p { font-size: 1.1rem; color: var(--muted); margin-top: 10px; font-weight: 300; }
+
+        /* ─── PROMO STRIP ─── */
+        .promo-strip { background: var(--brown); padding: 22px 7%; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+        .promo-strip p { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: white; }
+        .promo-strip p span { color: var(--pink); font-style: italic; }
+        .coupon-row { display: flex; gap: 10px; align-items: center; }
+        .coupon-row input { padding: 11px 18px; background: rgba(255,255,255,0.08); border: 1px solid rgba(197,160,89,0.35); border-radius: 50px; color: white; font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; letter-spacing: 1px; outline: none; width: 160px; }
+        .coupon-row input::placeholder { color: rgba(255,255,255,0.35); }
+        .coupon-row input:focus { border-color: var(--pink); }
+        .btn-apply { padding: 11px 24px; background: var(--pink); border: none; border-radius: 50px; color: white; font-family: 'Cormorant Garamond', serif; font-size: 0.82rem; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: 0.3s; white-space: nowrap; }
+        .btn-apply:hover { background: var(--gold); }
+        #couponMsg { font-size: 0.82rem; font-family: 'Cormorant Garamond', serif; letter-spacing: 1px; color: var(--pink); }
+
+        /* ─── SECTION ─── */
+        .hampers-section { padding: 90px 7% 60px; }
+        .section-header { text-align: center; margin-bottom: 64px; }
+        .section-header .rule { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 14px; }
+        .section-header .rule::before, .section-header .rule::after { content: ''; flex: 1; max-width: 90px; height: 1px; }
+        .section-header .rule::before { background: linear-gradient(to right, transparent, var(--gold)); }
+        .section-header .rule::after  { background: linear-gradient(to left,  transparent, var(--gold)); }
+        .section-header .rule span { color: var(--gold); font-size: 1rem; }
+        .section-header h2 { font-family: 'Playfair Display', serif; font-size: 2.6rem; font-weight: 400; margin-bottom: 12px; }
+        .section-header p { color: var(--muted); font-size: 1.1rem; font-weight: 300; }
+
+        /* ─── HAMPER GRID ─── */
+        .hamper-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-bottom: 100px; }
+
+        .hamper-card { background: var(--warm-white); border-radius: 16px; overflow: hidden; border: 1px solid rgba(197,160,89,0.12); transition: transform 0.4s ease, box-shadow 0.4s ease; animation: fadeUp 0.7s both; }
+        .hamper-card:nth-child(1) { animation-delay: 0.05s; }
+        .hamper-card:nth-child(2) { animation-delay: 0.15s; }
+        .hamper-card:nth-child(3) { animation-delay: 0.25s; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hamper-card:hover { transform: translateY(-8px); box-shadow: 0 30px 60px rgba(61,43,31,0.12); }
+
+        .hamper-img-wrap { position: relative; overflow: hidden; height: 280px; }
+        .hamper-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; }
+        .hamper-card:hover .hamper-img-wrap img { transform: scale(1.07); }
+        .hamper-badge { position: absolute; top: 16px; right: 16px; background: rgba(255,253,249,0.92); color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; padding: 5px 12px; border-radius: 50px; border: 1px solid rgba(197,160,89,0.3); }
+
+        .hamper-body { padding: 26px 28px 30px; }
+        .hamper-body h3 { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 600; margin-bottom: 8px; }
+        .stars { display: flex; align-items: center; gap: 4px; margin-bottom: 12px; }
+        .stars i { color: var(--gold); font-size: 0.75rem; }
+        .hamper-body p { font-size: 0.95rem; color: var(--muted); line-height: 1.7; font-weight: 300; margin-bottom: 20px; }
+        .hamper-footer { display: flex; justify-content: space-between; align-items: center; }
+        .hamper-price { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--gold); }
+        .hamper-price .original { font-size: 0.9rem; color: var(--muted); text-decoration: line-through; margin-right: 6px; font-family: 'Cormorant Garamond', serif; }
+        .btn-order { padding: 12px 28px; background: transparent; border: 1px solid rgba(61,43,31,0.25); border-radius: 50px; font-family: 'Cormorant Garamond', serif; font-size: 0.82rem; letter-spacing: 2px; text-transform: uppercase; color: var(--brown); cursor: pointer; transition: 0.35s; }
+        .btn-order:hover { background: var(--pink); border-color: var(--pink); color: white; box-shadow: 0 8px 20px rgba(255,183,197,0.4); }
+
+        /* ─── CHECKOUT MODAL ─── */
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(61,43,31,0.55); backdrop-filter: blur(6px); z-index: 2000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.35s; padding: 20px; }
+        .modal-backdrop.open { opacity: 1; pointer-events: all; }
+        .modal-box { background: var(--warm-white); border-radius: 20px; width: 100%; max-width: 520px; padding: 40px 44px; transform: translateY(30px) scale(0.97); transition: 0.4s cubic-bezier(0.165,0.84,0.44,1); box-shadow: 0 40px 80px rgba(61,43,31,0.2); max-height: 90vh; overflow-y: auto; }
+        .modal-backdrop.open .modal-box { transform: translateY(0) scale(1); }
+        .modal-eyebrow { font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+        .modal-box h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 400; color: var(--brown); margin-bottom: 24px; }
+        .order-summary { background: rgba(255,183,197,0.08); border: 1px solid rgba(255,183,197,0.2); border-radius: 10px; padding: 16px 20px; margin-bottom: 24px; }
+        .order-summary p { font-size: 0.95rem; color: var(--muted); margin-bottom: 4px; }
+        .order-summary strong { color: var(--brown); }
+        .order-summary .final-price { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--gold); margin-top: 8px; }
+
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 7px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 13px 16px; background: var(--cream); border: 1px solid rgba(61,43,31,0.12); border-radius: 10px; font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--brown); outline: none; transition: border-color 0.3s; resize: none; }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
+        .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(61,43,31,0.3); }
+
+        .modal-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+        .btn-whatsapp { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px; background: #25d366; color: white; border: none; border-radius: 50px; font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: 0.3s; }
+        .btn-whatsapp:hover { background: #1fb855; box-shadow: 0 8px 20px rgba(37,211,102,0.3); }
+        .btn-confirm { padding: 14px; background: var(--pink); color: white; border: none; border-radius: 50px; font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: 0.3s; }
+        .btn-confirm:hover { background: var(--brown); }
+        .btn-cancel-modal { padding: 14px; background: transparent; border: 1px solid rgba(61,43,31,0.15); border-radius: 50px; font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; color: var(--muted); cursor: pointer; transition: 0.3s; }
+        .btn-cancel-modal:hover { border-color: var(--brown); color: var(--brown); }
+
+        /* ─── REVIEWS ─── */
+        .reviews-section { padding: 0 7% 100px; }
+        .reviews-layout { display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; align-items: start; }
+
+        .review-form-box { background: var(--warm-white); border-radius: 16px; padding: 36px; border: 1px solid rgba(197,160,89,0.12); }
+        .review-form-box h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 400; margin-bottom: 24px; }
+
+        .star-select { display: flex; gap: 8px; margin-bottom: 18px; }
+        .star-select i { font-size: 1.4rem; color: rgba(61,43,31,0.15); cursor: pointer; transition: 0.2s; }
+        .star-select i.selected, .star-select i:hover { color: var(--gold); }
+
+        .btn-submit-review { width: 100%; padding: 14px; background: var(--brown); color: white; border: none; border-radius: 50px; font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: 0.3s; margin-top: 6px; }
+        .btn-submit-review:hover { background: var(--pink); }
+
+        .review-list { display: flex; flex-direction: column; gap: 20px; }
+        .review-item { background: var(--warm-white); border-radius: 14px; padding: 24px 28px; border: 1px solid rgba(197,160,89,0.1); animation: fadeUp 0.5s both; }
+        .review-item .reviewer { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+        .review-item .reviewer h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 400; }
+        .review-item .reviewer .date { font-size: 0.78rem; color: var(--muted); }
+        .review-stars { margin-bottom: 8px; }
+        .review-stars i { color: var(--gold); font-size: 0.75rem; }
+        .review-item p { font-size: 0.95rem; color: var(--muted); line-height: 1.7; font-weight: 300; font-style: italic; }
+
+        /* ─── TOAST ─── */
+        .toast { position: fixed; bottom: 32px; right: 32px; background: var(--brown); color: white; padding: 16px 26px; border-radius: 12px; font-size: 0.92rem; display: flex; align-items: center; gap: 12px; box-shadow: 0 20px 40px rgba(61,43,31,0.2); transform: translateY(80px); opacity: 0; transition: 0.4s cubic-bezier(0.165,0.84,0.44,1); z-index: 9999; }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast i { color: var(--pink); }
+
+        /* ─── FOOTER ─── */
+        footer { background: var(--brown); color: #d4c4b8; padding: 80px 7% 40px; border-top: 1px solid rgba(197,160,89,0.1); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.6fr; gap: 50px; padding-bottom: 50px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+        .footer-brand .logo { font-size: 2rem; color: var(--pink); display: block; margin-bottom: 16px; }
+        .footer-brand p { font-size: 0.92rem; line-height: 1.85; color: #a89485; }
+        .footer-social { display: flex; gap: 12px; margin-top: 22px; }
+        .footer-social a { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,183,197,0.3); display: flex; align-items: center; justify-content: center; color: var(--pink); font-size: 0.82rem; text-decoration: none; transition: 0.3s; }
+        .footer-social a:hover { background: var(--pink); color: white; border-color: var(--pink); }
+        .footer-col h5 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--pink); margin-bottom: 22px; font-weight: 400; letter-spacing: 1px; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: #a89485; text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
+        .footer-col ul li a:hover { color: var(--pink); padding-left: 5px; }
+        .contact-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; font-size: 0.9rem; color: #a89485; }
+        .contact-item i { color: var(--pink); margin-top: 3px; }
+        .open-badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 8px 16px; background: rgba(255,183,197,0.1); border: 1px solid rgba(255,183,197,0.2); border-radius: 50px; font-size: 0.8rem; color: var(--pink); letter-spacing: 1px; }
+        .open-dot { width: 8px; height: 8px; border-radius: 50%; background: #4caf50; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.35; } }
+        .footer-bottom { text-align: center; padding-top: 36px; font-size: 0.82rem; color: #5a4b41; letter-spacing: 1px; }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1024px) { .hamper-grid { grid-template-columns: repeat(2,1fr); } .reviews-layout { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; } }
+        @media (max-width: 650px) { .hamper-grid { grid-template-columns: 1fr; } .nav-links { display: none; } .page-hero-content h1 { font-size: 2.4rem; } .footer-grid { grid-template-columns: 1fr; } .modal-box { padding: 32px 24px; } .promo-strip { flex-direction: column; align-items: flex-start; } }
+    </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="navbar">
+    <a href="index.html" class="logo">London Bakers & Sweets</a>
+    <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li class="dropdown">
+            <a href="#">Sweets <i class="fa fa-chevron-down" style="font-size:0.6rem;margin-left:3px;"></i></a>
+            <ul class="dropdown-menu">
+                <li><a href="cakes.html">Artisan Cakes</a></li>
+                <li><a href="cookies.html">Gourmet Cookies</a></li>
+                <li><a href="donuts.html">Luxury Donuts</a></li>
+                <li><a href="tarts.html">Fruit Tarts</a></li>
+            </ul>
+        </li>
+        <li class="dropdown">
+            <a href="#">Savoury <i class="fa fa-chevron-down" style="font-size:0.6rem;margin-left:3px;"></i></a>
+            <ul class="dropdown-menu">
+                <li><a href="croissant.html">Butter Croissants</a></li>
+                <li><a href="sandwiches.html">Club Sandwiches</a></li>
+                <li><a href="pizzapuff.html">Pizza Puffs</a></li>
+            </ul>
+        </li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="gifts.html">Gifts</a></li>
+        <li><a href="hamper.html" class="active">Hampers</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="order.html">ATC</a></li>
+    </ul>
+</nav>
+
+
+<!-- ─── HERO ─── -->
+<div class="page-hero">
+    <div class="page-hero-content">
+        <p class="eyebrow">London Bakers & Sweets</p>
+        <h1>Luxury <em>Hampers</em></h1>
+        <p>Premium gift boxes for every occasion — beautifully packaged.</p>
+    </div>
+</div>
+
+<!-- ─── PROMO STRIP ─── -->
+<div class="promo-strip">
+    <p>🎁 Special Offer — Use code <span>BAKE10</span> for 10% off your order</p>
+    <div class="coupon-row">
+        <input type="text" id="couponInput" placeholder="Enter code">
+        <button class="btn-apply" onclick="applyDiscount()">Apply</button>
+        <span id="couponMsg"></span>
+    </div>
+</div>
+
+<!-- ─── HAMPERS SECTION ─── -->
+<section class="hampers-section">
+    <div class="section-header">
+        <div class="rule"><span>✦</span></div>
+        <h2>Our Hamper Collection</h2>
+        <p>Thoughtfully curated, artfully wrapped — each hamper tells a story.</p>
+    </div>
+
+    <div class="hamper-grid">
+
+        <div class="hamper-card">
+            <div class="hamper-img-wrap">
+                <img src="Cookie Lover's Box.jpg" alt="Cookie Lover's Box"
+                     onerror="this.src='https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&q=80'">
+                <span class="hamper-badge">Bestseller</span>
+            </div>
+            <div class="hamper-body">
+                <h3>Cookie Lover's Box</h3>
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                <p>12 gourmet cookies — choco chip, oatmeal, pistachio and white chocolate — nestled in a ribbon-tied box.</p>
+                <div class="hamper-footer">
+                    <div class="hamper-price"><span class="price-display" data-base="22">£22.00</span></div>
+                    <button class="btn-order" onclick="openCheckout('Cookie Lover\'s Box', 22)">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="hamper-card">
+            <div class="hamper-img-wrap">
+                <img src="Breakfast Basket.jpg" alt="Breakfast Basket"
+                     onerror="this.src='https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80'">
+                <span class="hamper-badge">Popular</span>
+            </div>
+            <div class="hamper-body">
+                <h3>Breakfast Basket</h3>
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>Butter croissants, almond pastries, jam, honey and freshly baked sourdough — your perfect morning.</p>
+                <div class="hamper-footer">
+                    <div class="hamper-price"><span class="price-display" data-base="38">£38.00</span></div>
+                    <button class="btn-order" onclick="openCheckout('Breakfast Basket', 38)">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="hamper-card">
+            <div class="hamper-img-wrap">
+                <img src="Chocolate Delight.jpg" alt="Chocolate Delight"
+                     onerror="this.src='https://images.unsplash.com/photo-1606312619070-d48b6b89e4b0?w=600&q=80'">
+                <span class="hamper-badge">Indulgent</span>
+            </div>
+            <div class="hamper-body">
+                <h3>Chocolate Delight</h3>
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                <p>Dark, milk and white chocolate truffles, a ganache tart and hand-dipped chocolate biscuits.</p>
+                <div class="hamper-footer">
+                    <div class="hamper-price"><span class="price-display" data-base="48">£48.00</span></div>
+                    <button class="btn-order" onclick="openCheckout('Chocolate Delight', 48)">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="hamper-card">
+            <div class="hamper-img-wrap">
+                <img src="Afternoon Tea Hamper.jpg" alt="Afternoon Tea Hamper"
+                     onerror="this.src='https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80'">
+                <span class="hamper-badge">New</span>
+            </div>
+            <div class="hamper-body">
+                <h3>Afternoon Tea Hamper</h3>
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>Scones with clotted cream and jam, finger sandwiches, 4 mini patisseries and premium loose-leaf tea.</p>
+                <div class="hamper-footer">
+                    <div class="hamper-price"><span class="price-display" data-base="55">£55.00</span></div>
+                    <button class="btn-order" onclick="openCheckout('Afternoon Tea Hamper', 55)">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="hamper-card">
+            <div class="hamper-img-wrap">
+                <img src="Wedding Gift Hamper1.jpg" alt="Wedding Luxury Hamper"
+                     onerror="this.src='https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&q=80'">
+                <span class="hamper-badge">Signature</span>
+            </div>
+            <div class="hamper-body">
+                <h3>Wedding Luxury Hamper</h3>
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>Premium sweets, dry fruits, truffles, mini cakes and a personalised handwritten ribbon card.</p>
+                <div class="hamper-footer">
+                    <div class="hamper-price"><span class="price-display" data-base="85">£85.00</span></div>
+                    <button class="btn-order" onclick="openCheckout('Wedding Luxury Hamper', 85)">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="hamper-card">
+            <div class="hamper-img-wrap">
+                <img src="Birthday Surprise Box.jpg" alt="Birthday Celebration Hamper"
+                     onerror="this.src='https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=80'">
+            </div>
+            <div class="hamper-body">
+                <h3>Birthday Celebration Hamper</h3>
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                <p>Mini celebration cake, 6 cupcakes, macarons, a cookie box and candle set — all in one luxury crate.</p>
+                <div class="hamper-footer">
+                    <div class="hamper-price"><span class="price-display" data-base="62">£62.00</span></div>
+                    <button class="btn-order" onclick="openCheckout('Birthday Celebration Hamper', 62)">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ─── CHECKOUT MODAL ─── -->
+<div class="modal-backdrop" id="checkoutModal" onclick="closeModalOutside(event)">
+    <div class="modal-box">
+        <p class="modal-eyebrow">Place Your Order</p>
+        <h2>Checkout</h2>
+        <div class="order-summary">
+            <p><strong>Selected Hamper:</strong> <span id="displayItem"></span></p>
+            <p class="final-price">Total: <span id="displayPrice"></span></p>
+        </div>
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="userName" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="userPhone" placeholder="+92 300 0000000">
+        </div>
+        <div class="form-group">
+            <label>Delivery Address</label>
+            <textarea id="userAddress" rows="3" placeholder="Full delivery address..."></textarea>
+        </div>
+        <div class="modal-actions">
+            <button class="btn-whatsapp" onclick="sendWhatsApp()">
+                <i class="fab fa-whatsapp"></i> Order via WhatsApp
+            </button>
+            <button class="btn-confirm" onclick="confirmOrder()">Confirm Order</button>
+            <button class="btn-cancel-modal" onclick="closeModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- ─── REVIEWS ─── -->
+<section class="reviews-section">
+    <div class="section-header">
+        <div class="rule"><span>✦</span></div>
+        <h2>What Our Customers Say</h2>
+        <p>Every hamper delivered with love — here's what they think.</p>
+    </div>
+
+    <div class="reviews-layout">
+        <!-- Form -->
+        <div class="review-form-box">
+            <h3>Leave a Review</h3>
+            <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" id="revName" placeholder="e.g. Sara Ahmed">
+            </div>
+            <div class="form-group">
+                <label>Rating</label>
+                <div class="star-select" id="starSelect">
+                    <i class="fas fa-star" data-val="1"></i>
+                    <i class="fas fa-star" data-val="2"></i>
+                    <i class="fas fa-star" data-val="3"></i>
+                    <i class="fas fa-star" data-val="4"></i>
+                    <i class="fas fa-star" data-val="5"></i>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Your Message</label>
+                <textarea id="revMsg" rows="4" placeholder="How was your experience?"></textarea>
+            </div>
+            <button class="btn-submit-review" onclick="addReview()">Submit Review</button>
+        </div>
+
+        <!-- Reviews -->
+        <div class="review-list" id="reviewList">
+            <div class="review-item">
+                <div class="reviewer"><h4>Ayesha K.</h4><span class="date">February 2026</span></div>
+                <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"The Breakfast Basket was an absolute dream — every pastry was perfectly fresh and the packaging was gorgeous."</p>
+            </div>
+            <div class="review-item">
+                <div class="reviewer"><h4>Bilal R.</h4><span class="date">January 2026</span></div>
+                <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"Ordered the Wedding Hamper for our Nikkah. It was stunning — our guests couldn't stop talking about it."</p>
+            </div>
+            <div class="review-item">
+                <div class="reviewer"><h4>Mariam S.</h4><span class="date">December 2025</span></div>
+                <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                <p>"The Chocolate Delight hamper was the perfect birthday gift. Delivery was on time and presentation was immaculate."</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="index.html" class="logo">London Bakers & Sweets</a>
+            <p>Bringing the authentic taste of London's finest bakeries to your doorstep, since 2012.</p>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h5>Explore</h5>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">Our Story</a></li>
+                <li><a href="menu.html">Full Menu</a></li>
+                <li><a href="gifts.html">Gift Shop</a></li>
+                <li><a href="hamper.html">Luxury Hampers</a></li>
+                <li><a href="order.html">ATC</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h5>Categories</h5>
+            <ul>
+                <li><a href="cakes.html">Artisan Cakes</a></li>
+                <li><a href="cookies.html">Gourmet Cookies</a></li>
+                <li><a href="croissant.html">Butter Croissants</a></li>
+                <li><a href="donuts.html">Luxury Donuts</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h5>Contact</h5>
+            <div class="contact-item"><i class="fa fa-map-marker-alt"></i><span>45-C, Zamzama Blvd, DHA Phase V, Karachi</span></div>
+            <div class="contact-item"><i class="fa fa-phone"></i><span>+92 21 34567890</span></div>
+            <div class="contact-item"><i class="fa fa-envelope"></i><span>hello@londonbakers.pk</span></div>
+            <div class="open-badge"><span class="open-dot"></span>Open: 8:00 AM – 11:30 PM</div>
+        </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 London Bakers &amp; Sweets. All Rights Reserved.</div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+
+<script>
+    let discountActive = false;
+    let currentPrice = 0;
+    let selectedStars = 5;
+
+    // Nav scroll
+    window.addEventListener('scroll', () => {
+        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Coupon
+    function applyDiscount() {
+        const code = document.getElementById('couponInput').value.trim().toUpperCase();
+        const msg = document.getElementById('couponMsg');
+        if (code === 'BAKE10' && !discountActive) {
+            discountActive = true;
+            document.querySelectorAll('.price-display').forEach(el => {
+                const base = parseFloat(el.dataset.base);
+                const disc = (base * 0.9).toFixed(2);
+                el.textContent = `£${disc}`;
+            });
+            msg.style.color = '#a8d5a2';
+            msg.textContent = '✓ 10% applied!';
+            showToast('10% discount applied to all hampers!');
+        } else if (discountActive) {
+            msg.style.color = '#ffb7c5';
+            msg.textContent = 'Already active';
+        } else {
+            msg.style.color = '#ffb7c5';
+            msg.textContent = '✗ Invalid code';
+        }
+    }
+
+    // Checkout modal
+    function openCheckout(name, basePrice) {
+        currentPrice = discountActive ? (basePrice * 0.9).toFixed(2) : basePrice.toFixed(2);
+        document.getElementById('displayItem').textContent = name;
+        document.getElementById('displayPrice').textContent = `£${currentPrice}`;
+        document.getElementById('checkoutModal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        document.getElementById('checkoutModal').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    function closeModalOutside(e) {
+        if (e.target === document.getElementById('checkoutModal')) closeModal();
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // WhatsApp order
+    function sendWhatsApp() {
+        const name = document.getElementById('userName').value.trim();
+        const phone = document.getElementById('userPhone').value.trim();
+        const address = document.getElementById('userAddress').value.trim();
+        const item = document.getElementById('displayItem').textContent;
+        const price = document.getElementById('displayPrice').textContent;
+        if (!name || !phone || !address) { showToast('Please fill in all fields first.'); return; }
+        const msg = `*New Hamper Order!*%0A%0A*Hamper:* ${item}%0A*Amount:* ${price}%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Address:* ${address}`;
+        window.open(`https://wa.me/922134567890?text=${msg}`, '_blank');
+    }
+
+    // Confirm order
+    function confirmOrder() {
+        const name = document.getElementById('userName').value.trim();
+        const phone = document.getElementById('userPhone').value.trim();
+        const address = document.getElementById('userAddress').value.trim();
+        if (!name || !phone || !address) { showToast('Please fill in all fields.'); return; }
+        closeModal();
+        showToast(`Thank you, ${name}! Your order has been placed. ✦`);
+        document.getElementById('userName').value = '';
+        document.getElementById('userPhone').value = '';
+        document.getElementById('userAddress').value = '';
+    }
+
+    // Star rating select
+    const stars = document.querySelectorAll('#starSelect i');
+    stars.forEach(star => {
+        star.addEventListener('mouseover', function() {
+            const val = parseInt(this.dataset.val);
+            stars.forEach((s, i) => s.classList.toggle('selected', i < val));
+        });
+        star.addEventListener('click', function() {
+            selectedStars = parseInt(this.dataset.val);
+        });
+        star.addEventListener('mouseleave', function() {
+            stars.forEach((s, i) => s.classList.toggle('selected', i < selectedStars));
+        });
+    });
+    // Set default 5 stars
+    stars.forEach(s => s.classList.add('selected'));
+
+    // Add review
+    function addReview() {
+        const name = document.getElementById('revName').value.trim();
+        const msg = document.getElementById('revMsg').value.trim();
+        if (!name || !msg) { showToast('Please enter your name and message.'); return; }
+        const starsHtml = Array.from({length: 5}, (_, i) =>
+            `<i class="fas fa-star${i < selectedStars ? '' : '-regular'}" style="color:${i < selectedStars ? 'var(--gold)' : 'rgba(61,43,31,0.15)'};font-size:0.75rem;"></i>`
+        ).join('');
+        const now = new Date();
+        const dateStr = now.toLocaleString('en-GB', { month: 'long', year: 'numeric' });
+        const div = document.createElement('div');
+        div.className = 'review-item';
+        div.innerHTML = `<div class="reviewer"><h4>${name}</h4><span class="date">${dateStr}</span></div><div class="review-stars">${starsHtml}</div><p>"${msg}"</p>`;
+        document.getElementById('reviewList').prepend(div);
+        document.getElementById('revName').value = '';
+        document.getElementById('revMsg').value = '';
+        showToast('Thank you for your review!');
+    }
+
+    // Toast
+    function showToast(msg) {
+        document.getElementById('toastMsg').textContent = msg;
+        const t = document.getElementById('toast');
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 3500);
+    }
+</script>
+
+</body>
+</html>

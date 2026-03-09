@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Menu — London Bakers & Sweets</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="shortcut icon" href="logo.png" type="image/x-icon">
+    <style>
+        :root {
+            --pink: #ffb7c5;
+            --gold: #c5a059;
+            --brown: #3d2b1f;
+            --cream: #fff9f5;
+            --warm-white: #fffdf9;
+            --muted: #7a6457;
+            --glass: rgba(255,253,249,0.93);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Cormorant Garamond', serif; background: var(--cream); color: var(--brown); overflow-x: hidden; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--cream); }
+        ::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 10px; }
+
+        /* ─── NAV ─── */
+        nav { position: fixed; top: 0; width: 100%; height: 85px; background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: flex; justify-content: space-between; align-items: center; padding: 0 7%; z-index: 1000; border-bottom: 1px solid rgba(197,160,89,0.15); transition: box-shadow 0.3s; }
+        nav.scrolled { box-shadow: 0 4px 30px rgba(61,43,31,0.08); }
+        .logo { font-family: 'Great Vibes', cursive; font-size: 2.2rem; color: var(--gold); text-decoration: none; letter-spacing: 1px; }
+        .nav-links { display: flex; list-style: none; gap: 28px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--brown); font-family: 'Cormorant Garamond', serif; font-size: 0.88rem; letter-spacing: 2px; text-transform: uppercase; position: relative; transition: color 0.3s; }
+        .nav-links a::after { content: ''; position: absolute; left: 0; bottom: -5px; width: 0%; height: 1px; background: var(--gold); transition: width 0.35s ease; }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a.active { color: var(--gold); }
+        .nav-links a.active::after { width: 100%; }
+        .dropdown { position: relative; }
+        .dropdown-menu { position: absolute; top: calc(100% + 15px); left: 0; background: var(--warm-white); min-width: 210px; border: 1px solid rgba(197,160,89,0.2); border-radius: 8px; padding: 10px 0; list-style: none; opacity: 0; visibility: hidden; transform: translateY(10px); transition: 0.35s cubic-bezier(0.165,0.84,0.44,1); box-shadow: 0 20px 50px rgba(61,43,31,0.1); }
+        .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-menu li a { display: block; padding: 11px 22px; font-size: 0.85rem; letter-spacing: 1px; transition: 0.25s; }
+        .dropdown-menu li a:hover { color: var(--gold); padding-left: 28px; background: rgba(255,183,197,0.06); }
+
+        /* ─── HERO ─── */
+        .page-hero { height: 360px; display: flex; align-items: flex-end; padding: 0 7% 60px; background: linear-gradient(to bottom, rgba(255,249,245,0) 0%, rgba(255,249,245,0.88) 100%), url('https://images.unsplash.com/photo-1517433670267-08bbd4be890f?q=80&w=1400') center/cover no-repeat; margin-top: 85px; position: relative; }
+        .page-hero::before { content: ''; position: absolute; inset: 0; background: rgba(255,249,245,0.22); }
+        .page-hero-content { position: relative; z-index: 2; }
+        .page-hero-content .eyebrow { font-size: 0.78rem; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+        .page-hero-content h1 { font-family: 'Playfair Display', serif; font-size: 3.8rem; font-weight: 400; line-height: 1.1; color: var(--brown); }
+        .page-hero-content h1 em { color: var(--pink); font-style: italic; }
+        .page-hero-content p { font-size: 1.1rem; color: var(--muted); margin-top: 10px; font-weight: 300; }
+
+        /* ─── MENU SECTION ─── */
+        .menu-section { padding: 90px 7% 120px; }
+
+        .section-header { text-align: center; margin-bottom: 70px; }
+        .section-header .rule { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 14px; }
+        .section-header .rule::before, .section-header .rule::after { content: ''; flex: 1; max-width: 90px; height: 1px; }
+        .section-header .rule::before { background: linear-gradient(to right, transparent, var(--gold)); }
+        .section-header .rule::after  { background: linear-gradient(to left, transparent, var(--gold)); }
+        .section-header .rule span { color: var(--gold); font-size: 1rem; }
+        .section-header h2 { font-family: 'Playfair Display', serif; font-size: 2.6rem; font-weight: 400; margin-bottom: 12px; }
+        .section-header p { color: var(--muted); font-size: 1.1rem; font-weight: 300; }
+
+        /* ─── TAB NAV ─── */
+        .tab-nav { display: flex; gap: 0; justify-content: center; margin-bottom: 60px; border-bottom: 1px solid rgba(197,160,89,0.2); }
+        .tab-btn { padding: 14px 32px; background: transparent; border: none; font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); cursor: pointer; position: relative; transition: color 0.3s; }
+        .tab-btn::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 0%; height: 2px; background: var(--gold); transition: width 0.35s ease; }
+        .tab-btn.active { color: var(--brown); }
+        .tab-btn.active::after, .tab-btn:hover::after { width: 100%; }
+        .tab-btn:hover { color: var(--gold); }
+
+        /* ─── TAB PANELS ─── */
+        .tab-panel { display: none; animation: fadeIn 0.4s ease; }
+        .tab-panel.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ─── MENU LAYOUT ─── */
+        .menu-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px 80px; }
+
+        .menu-category { }
+        .menu-category-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem; font-weight: 400;
+            color: var(--brown); margin-bottom: 6px;
+            display: flex; align-items: center; gap: 14px;
+        }
+        .menu-category-title::after { content: ''; flex: 1; height: 1px; background: rgba(197,160,89,0.25); }
+        .menu-category-sub { font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; }
+
+        .menu-item { display: flex; justify-content: space-between; align-items: baseline; padding: 13px 0; border-bottom: 1px dashed rgba(61,43,31,0.08); transition: background 0.2s; }
+        .menu-item:last-child { border-bottom: none; }
+        .menu-item:hover { background: rgba(255,183,197,0.04); }
+
+        .item-left { flex: 1; }
+        .item-name { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 400; color: var(--brown); }
+        .item-desc { font-size: 0.85rem; color: var(--muted); font-weight: 300; margin-top: 3px; line-height: 1.5; }
+        .item-tags { display: flex; gap: 6px; margin-top: 5px; flex-wrap: wrap; }
+        .item-tag { font-size: 0.62rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(197,160,89,0.3); padding: 2px 8px; border-radius: 50px; }
+        .item-tag.veg { color: #5a8a5a; border-color: rgba(90,138,90,0.35); }
+
+        .item-price { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--gold); flex-shrink: 0; margin-left: 20px; }
+
+        /* ─── SPECIAL OFFER BANNER ─── */
+        .offer-banner {
+            background: var(--brown); border-radius: 16px;
+            padding: 48px 60px; margin: 0 0 80px;
+            display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center;
+        }
+        .offer-banner .offer-eyebrow { font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase; color: var(--pink); margin-bottom: 8px; }
+        .offer-banner h3 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 400; color: white; margin-bottom: 10px; }
+        .offer-banner p { color: rgba(255,255,255,0.5); font-size: 0.95rem; font-weight: 300; }
+        .offer-badge-large { text-align: center; }
+        .offer-badge-large .amount { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--pink); line-height: 1; }
+        .offer-badge-large .label { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-top: 4px; }
+
+        /* ─── FEATURED IMAGES ROW ─── */
+        .featured-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-bottom: 80px; }
+        .featured-img-wrap { position: relative; overflow: hidden; border-radius: 14px; height: 220px; }
+        .featured-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .featured-img-wrap:hover img { transform: scale(1.07); }
+        .featured-img-label { position: absolute; bottom: 0; left: 0; right: 0; padding: 16px 20px; background: linear-gradient(to top, rgba(61,43,31,0.75), transparent); color: white; font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 400; }
+
+        /* ─── FOOTER ─── */
+        footer { background: var(--brown); color: #d4c4b8; padding: 80px 7% 40px; border-top: 1px solid rgba(197,160,89,0.1); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.6fr; gap: 50px; padding-bottom: 50px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+        .footer-brand .logo { font-size: 2rem; color: var(--pink); display: block; margin-bottom: 16px; }
+        .footer-brand p { font-size: 0.92rem; line-height: 1.85; color: #a89485; }
+        .footer-social { display: flex; gap: 12px; margin-top: 22px; }
+        .footer-social a { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,183,197,0.3); display: flex; align-items: center; justify-content: center; color: var(--pink); font-size: 0.82rem; text-decoration: none; transition: 0.3s; }
+        .footer-social a:hover { background: var(--pink); color: white; border-color: var(--pink); }
+        .footer-col h5 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--pink); margin-bottom: 22px; font-weight: 400; letter-spacing: 1px; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: #a89485; text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
+        .footer-col ul li a:hover { color: var(--pink); padding-left: 5px; }
+        .contact-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; font-size: 0.9rem; color: #a89485; }
+        .contact-item i { color: var(--pink); margin-top: 3px; }
+        .open-badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 8px 16px; background: rgba(255,183,197,0.1); border: 1px solid rgba(255,183,197,0.2); border-radius: 50px; font-size: 0.8rem; color: var(--pink); letter-spacing: 1px; }
+        .open-dot { width: 8px; height: 8px; border-radius: 50%; background: #4caf50; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.35; } }
+        .footer-bottom { text-align: center; padding-top: 36px; font-size: 0.82rem; color: #5a4b41; letter-spacing: 1px; }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1024px) { .menu-layout { grid-template-columns: 1fr; gap: 40px; } .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; } }
+        @media (max-width: 700px) { .nav-links { display: none; } .page-hero-content h1 { font-size: 2.4rem; } .tab-nav { flex-wrap: wrap; } .offer-banner { grid-template-columns: 1fr; } .featured-row { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="navbar">
+    <a href="index.html" class="logo">London Bakers & Sweets</a>
+    <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li class="dropdown">
+            <a href="#">Sweets <i class="fa fa-chevron-down" style="font-size:0.6rem;margin-left:3px;"></i></a>
+            <ul class="dropdown-menu">
+                <li><a href="cakes.html">Artisan Cakes</a></li>
+                <li><a href="cookies.html">Gourmet Cookies</a></li>
+                <li><a href="donuts.html">Luxury Donuts</a></li>
+                <li><a href="tarts.html">Fruit Tarts</a></li>
+            </ul>
+        </li>
+        <li class="dropdown">
+            <a href="#">Savoury <i class="fa fa-chevron-down" style="font-size:0.6rem;margin-left:3px;"></i></a>
+            <ul class="dropdown-menu">
+                <li><a href="croissant.html">Butter Croissants</a></li>
+                <li><a href="sandwiches.html">Club Sandwiches</a></li>
+                <li><a href="pizzapuff.html">Pizza Puffs</a></li>
+            </ul>
+        </li>
+        <li><a href="menu.html" class="active">Menu</a></li>
+        <li><a href="gifts.html">Gifts</a></li>
+        <li><a href="hamper.html">Hampers</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="order.html">ATC</a></li>
+    </ul>
+</nav>
+
+
+
+<!-- ─── HERO ─── -->
+<div class="page-hero">
+    <div class="page-hero-content">
+        <p class="eyebrow">London Bakers & Sweets</p>
+        <h1>Our Full <em>Menu</em></h1>
+        <p>Everything baked fresh daily — sweets, savouries & more.</p>
+    </div>
+</div>
+
+<!-- ─── MENU SECTION ─── -->
+<section class="menu-section">
+
+    <div class="section-header">
+        <div class="rule"><span>✦</span></div>
+        <h2>What We Bake</h2>
+        <p>From morning pastries to celebration cakes — browse the full collection.</p>
+    </div>
+
+    <!-- Featured Images -->
+    <div class="featured-row">
+        <div class="featured-img-wrap">
+            <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=800" alt="Cupcakes" onerror="this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80'">
+            <div class="featured-img-label">Sweet Treats</div>
+        </div>
+        <div class="featured-img-wrap">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=800" alt="Croissants" onerror="this.src='https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=80'">
+            <div class="featured-img-label">Savoury Bakes</div>
+        </div>
+        <div class="featured-img-wrap">
+            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?q=80&w=800" alt="Tarts" onerror="this.src='https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&q=80'">
+            <div class="featured-img-label">Tarts & Patisserie</div>
+        </div>
+    </div>
+
+    <!-- Offer Banner -->
+    <div class="offer-banner">
+        <div>
+            <p class="offer-eyebrow">Limited Time</p>
+            <h3>Daily Bake Sale — Fresh Every Morning</h3>
+            <p>Order before 10 AM and get a complimentary pastry with any order over £25. Special packaging available for all gift orders.</p>
+        </div>
+        <div class="offer-badge-large">
+            <div class="amount">Free</div>
+            <div class="label">Pastry with £25+</div>
+        </div>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="tab-nav">
+        <button class="tab-btn active" data-tab="sweets">Sweets</button>
+        <button class="tab-btn" data-tab="savoury">Savoury</button>
+        <button class="tab-btn" data-tab="drinks">Drinks & Extras</button>
+        <button class="tab-btn" data-tab="daily">Daily Specials</button>
+    </div>
+
+    <!-- ── SWEETS ── -->
+    <div class="tab-panel active" id="tab-sweets">
+        <div class="menu-layout">
+
+            <div class="menu-category">
+                <h2 class="menu-category-title">Artisan Cakes</h2>
+                <p class="menu-category-sub">Whole cakes · serves 8–12</p>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Belgian Chocolate</div><div class="item-desc">Dark ganache, velvety sponge, chocolate shards</div><div class="item-tags"><span class="item-tag">Signature</span></div></div><div class="item-price">£38</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Red Velvet Classic</div><div class="item-desc">Silky cream cheese frosting, velvet crumb</div></div><div class="item-price">£35</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Lotus Biscoff</div><div class="item-desc">Caramelised biscuit cream, crushed Biscoff</div><div class="item-tags"><span class="item-tag">New</span></div></div><div class="item-price">£40</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Strawberry Vanilla</div><div class="item-desc">Fresh strawberries, light whipped cream</div><div class="item-tags"><span class="item-tag veg">Vegetarian</span></div></div><div class="item-price">£34</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Coffee Caramel</div><div class="item-desc">Roasted coffee, salted caramel buttercream</div></div><div class="item-price">£36</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Ferrero Rocher</div><div class="item-desc">Hazelnut praline, whole Ferrero Rocher</div><div class="item-tags"><span class="item-tag">Signature</span></div></div><div class="item-price">£42</div></div>
+            </div>
+
+            <div class="menu-category">
+                <h2 class="menu-category-title">Gourmet Cookies</h2>
+                <p class="menu-category-sub">Pack of 6</p>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Classic Choco Chip</div><div class="item-desc">Belgian chips, brown butter, sea salt</div><div class="item-tags"><span class="item-tag">Bestseller</span></div></div><div class="item-price">£12</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Double Dark Chocolate</div><div class="item-desc">Dutch cocoa, espresso, dark chunks</div></div><div class="item-price">£14</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Oatmeal Raisin</div><div class="item-desc">Rolled oats, California raisins, cinnamon</div><div class="item-tags"><span class="item-tag veg">Vegetarian</span></div></div><div class="item-price">£10</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Red Velvet White Choc</div><div class="item-desc">Red velvet dough, white chocolate chips</div></div><div class="item-price">£15</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Macadamia Nut</div><div class="item-desc">Roasted macadamia, white chocolate drizzle</div></div><div class="item-price">£18</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Nutella Lava Cookie</div><div class="item-desc">Gooey Nutella centre, hazelnut bits</div><div class="item-tags"><span class="item-tag">New</span></div></div><div class="item-price">£20</div></div>
+            </div>
+
+            <div class="menu-category">
+                <h2 class="menu-category-title">Luxury Donuts</h2>
+                <p class="menu-category-sub">Box of 6</p>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Classic Honey Glaze</div><div class="item-desc">Organic honey, Madagascar vanilla, brioche</div><div class="item-tags"><span class="item-tag">Bestseller</span></div></div><div class="item-price">£18</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Chocolate Sprinkle</div><div class="item-desc">Dark ganache, rainbow sugar strands</div></div><div class="item-price">£20</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Strawberry Dream</div><div class="item-desc">Fresh strawberry glaze, white chocolate</div></div><div class="item-price">£22</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Boston Cream Filled</div><div class="item-desc">Vanilla pastry cream, chocolate fondant</div><div class="item-tags"><span class="item-tag">Signature</span></div></div><div class="item-price">£24</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Salted Caramel</div><div class="item-desc">House caramel, Maldon sea salt</div></div><div class="item-price">£22</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Blueberry Blast</div><div class="item-desc">Wild blueberry glaze, lemon zest</div><div class="item-tags"><span class="item-tag">New</span></div></div><div class="item-price">£21</div></div>
+            </div>
+
+            <div class="menu-category">
+                <h2 class="menu-category-title">French Tarts & Pies</h2>
+                <p class="menu-category-sub">Individual · per piece</p>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Fresh Fruit Tart</div><div class="item-desc">Seasonal fruits, vanilla pastry cream</div><div class="item-tags"><span class="item-tag veg">Vegetarian</span></div></div><div class="item-price">£12.50</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Lemon Meringue</div><div class="item-desc">Fresh lemon curd, toasted Italian meringue</div><div class="item-tags"><span class="item-tag">Bestseller</span></div></div><div class="item-price">£14</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Dark Chocolate Ganache</div><div class="item-desc">70% Valrhona, cocoa pastry crust</div><div class="item-tags"><span class="item-tag">Signature</span></div></div><div class="item-price">£15.50</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Classic Apple Tart</div><div class="item-desc">Bramley apples, almond frangipane</div></div><div class="item-price">£11</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Salted Caramel Pecan</div><div class="item-desc">Roasted pecans, house salted caramel</div></div><div class="item-price">£16</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Espresso Mocha Tart</div><div class="item-desc">Double-shot espresso mousse, dark crust</div></div><div class="item-price">£13.50</div></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ── SAVOURY ── -->
+    <div class="tab-panel" id="tab-savoury">
+        <div class="menu-layout">
+
+            <div class="menu-category">
+                <h2 class="menu-category-title">Butter Croissants</h2>
+                <p class="menu-category-sub">Each · pack of 6 available</p>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Classic Butter Croissant</div><div class="item-desc">84% French butter, golden and flaky</div><div class="item-tags"><span class="item-tag">Bestseller</span></div></div><div class="item-price">£4.50</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Almond Croissant</div><div class="item-desc">Rich almond cream, sliced almonds</div></div><div class="item-price">£5.50</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Pain au Chocolat</div><div class="item-desc">Two 64% dark chocolate batons</div><div class="item-tags"><span class="item-tag">Favourite</span></div></div><div class="item-price">£5</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Ham & Cheese Croissant</div><div class="item-desc">Smoked ham, Gruyère, Dijon mustard</div></div><div class="item-price">£6</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Pistachio Croissant</div><div class="item-desc">Pistachio cream, white chocolate drizzle</div><div class="item-tags"><span class="item-tag">New</span></div></div><div class="item-price">£6.50</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Raspberry Cream Cheese</div><div class="item-desc">Cream cheese filling, raspberry compote</div></div><div class="item-price">£5.50</div></div>
+            </div>
+
+            <div class="menu-category">
+                <h2 class="menu-category-title">Club Sandwiches</h2>
+                <p class="menu-category-sub">Per sandwich</p>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Classic Club</div><div class="item-desc">Chicken, bacon, lettuce, tomato, mayo</div></div><div class="item-price">£8.50</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Smoked Salmon</div><div class="item-desc">Cream cheese, cucumber, dill, capers</div><div class="item-tags"><span class="item-tag">Signature</span></div></div><div class="item-price">£9.50</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Grilled Chicken Pesto</div><div class="item-desc">Basil pesto, mozzarella, sun-dried tomato</div></div><div class="item-price">£8</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Avocado & Egg</div><div class="item-desc">Free-range egg, smashed avocado, chilli</div><div class="item-tags"><span class="item-tag veg">Vegetarian</span></div></div><div class="item-price">£7.50</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">BLT Special</div><div class="item-desc">Applewood bacon, lettuce, vine tomato</div></div><div class="item-price">£7</div></div>
+            </div>
+
+            <div class="menu-category">
+                <h2 class="menu-category-title">Pizza Puffs</h2>
+                <p class="menu-category-sub">Per piece · box of 4 available</p>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Margherita Puff</div><div class="item-desc">Tomato, fresh mozzarella, basil</div><div class="item-tags"><span class="item-tag veg">Vegetarian</span></div></div><div class="item-price">£3.50</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Pepperoni Puff</div><div class="item-desc">Spicy pepperoni, tomato, cheddar</div><div class="item-tags"><span class="item-tag">Bestseller</span></div></div><div class="item-price">£4</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Spinach & Feta</div><div class="item-desc">Wilted spinach, Greek feta, garlic</div><div class="item-tags"><span class="item-tag veg">Vegetarian</span></div></div><div class="item-price">£3.80</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">BBQ Chicken Puff</div><div class="item-desc">Smoky BBQ chicken, red onion, cheddar</div></div><div class="item-price">£4.20</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Four Cheese Puff</div><div class="item-desc">Mozzarella, cheddar, gouda, parmesan</div><div class="item-tags"><span class="item-tag">Signature</span></div></div><div class="item-price">£4.50</div></div>
+            </div>
+
+            <div class="menu-category">
+                <h2 class="menu-category-title">Daily Breads</h2>
+                <p class="menu-category-sub">Per loaf / item</p>
+                <div class="menu-item"><div class="item-left"><div class="item-name">White Sandwich Loaf</div><div class="item-desc">Soft, pillowy, sliced or whole</div></div><div class="item-price">£3.50</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Wholemeal Sandwich Loaf</div><div class="item-desc">Stone-ground wholemeal, seeded crust</div><div class="item-tags"><span class="item-tag veg">Vegetarian</span></div></div><div class="item-price">£4</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Sourdough Round</div><div class="item-desc">48-hour fermented, crisp crust</div><div class="item-tags"><span class="item-tag">Artisan</span></div></div><div class="item-price">£5.50</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Belgian Buns</div><div class="item-desc">Soft enriched dough, iced, 2 per pack</div></div><div class="item-price">£3.70</div></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ── DRINKS & EXTRAS ── -->
+    <div class="tab-panel" id="tab-drinks">
+        <div class="menu-layout">
+
+            <div class="menu-category">
+                <h2 class="menu-category-title">Hot Beverages</h2>
+                <p class="menu-category-sub">Per cup</p>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Flat White</div><div class="item-desc">Double espresso, steamed whole milk</div></div><div class="item-price">£3.50</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Cappuccino</div><div class="item-desc">Espresso, steamed milk, microfoam</div></div><div class="item-price">£3.80</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">London Fog</div><div class="item-desc">Earl grey, vanilla, steamed milk</div><div class="item-tags"><span class="item-tag">House Special</span></div></div><div class="item-price">£4</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Hot Chocolate</div><div class="item-desc">Valrhona cocoa, whole milk, whipped cream</div></div><div class="item-price">£4.20</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Masala Chai</div><div class="item-desc">Spiced tea, ginger, cardamom, milk</div></div><div class="item-price">£3.50</div></div>
+            </div>
+
+            <div class="menu-category">
+                <h2 class="menu-category-title">Cold Beverages</h2>
+                <p class="menu-category-sub">Per glass</p>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Iced Caramel Latte</div><div class="item-desc">Cold brew, caramel, oat milk</div><div class="item-tags"><span class="item-tag">Favourite</span></div></div><div class="item-price">£4.50</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Strawberry Lemonade</div><div class="item-desc">Fresh strawberries, lemon, mint, sparkling</div></div><div class="item-price">£4</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Mango Lassi</div><div class="item-desc">Alphonso mango, yoghurt, cardamom</div></div><div class="item-price">£4.50</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Sparkling Rose Water</div><div class="item-desc">Rose syrup, lime, sparkling water</div></div><div class="item-price">£3.50</div></div>
+            </div>
+
+            <div class="menu-category">
+                <h2 class="menu-category-title">Add-Ons & Extras</h2>
+                <p class="menu-category-sub">Per item</p>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Extra Sauce / Drizzle</div><div class="item-desc">Caramel, chocolate, raspberry</div></div><div class="item-price">£0.80</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Whipped Cream</div></div><div class="item-price">£0.60</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Custom Message Card</div><div class="item-desc">Handwritten by our team</div></div><div class="item-price">£2</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Gift Wrapping</div><div class="item-desc">Ribbon, tissue, branded box</div></div><div class="item-price">£3.50</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Candle Set (6 pack)</div></div><div class="item-price">£2.50</div></div>
+            </div>
+
+            <div class="menu-category">
+                <h2 class="menu-category-title">Seasonal Specials</h2>
+                <p class="menu-category-sub">While stocks last</p>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Rose Pistachio Tart</div><div class="item-desc">Rose petal cream, crushed pistachios</div><div class="item-tags"><span class="item-tag">Limited</span></div></div><div class="item-price">£16</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Saffron Custard Éclair</div><div class="item-desc">Infused Lahori saffron custard, gold leaf</div><div class="item-tags"><span class="item-tag">Signature</span></div></div><div class="item-price">£7</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Brown Butter Kouign-Amann</div><div class="item-desc">Caramelised sugar, flaky pastry layers</div></div><div class="item-price">£5.50</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Cardamom Tres Leches</div><div class="item-desc">Three-milk sponge, cardamom whipped cream</div></div><div class="item-price">£8</div></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ── DAILY SPECIALS ── -->
+    <div class="tab-panel" id="tab-daily">
+        <div class="menu-layout">
+
+            <div class="menu-category">
+                <h2 class="menu-category-title">Monday – Wednesday</h2>
+                <p class="menu-category-sub">Fresh bake schedule</p>
+                <div class="menu-item"><div class="item-left"><div class="item-name">London Cheesecake</div><div class="item-desc">Baked New York style, berry compote</div></div><div class="item-price">£5</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Caramel Slice</div><div class="item-desc">Shortbread base, soft caramel, dark chocolate</div></div><div class="item-price">£3.50</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Apple Iced Donut</div><div class="item-desc">Cinnamon apple filling, vanilla glaze</div></div><div class="item-price">£3.80</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Iced Bun</div><div class="item-desc">Soft enriched dough, glacé icing</div></div><div class="item-price">£2.50</div></div>
+            </div>
+
+            <div class="menu-category">
+                <h2 class="menu-category-title">Thursday – Saturday</h2>
+                <p class="menu-category-sub">Weekend bake schedule</p>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Cinnamon Roll</div><div class="item-desc">Soft brioche, cinnamon sugar, cream cheese glaze</div><div class="item-tags"><span class="item-tag">Weekend Only</span></div></div><div class="item-price">£4.50</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Sticky Toffee Pudding</div><div class="item-desc">Warm dates, toffee sauce, clotted cream</div></div><div class="item-price">£6</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Basque Burnt Cheesecake</div><div class="item-desc">Cream cheese, caramelised top, no crust</div><div class="item-tags"><span class="item-tag">Favourite</span></div></div><div class="item-price">£7</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Paris-Brest</div><div class="item-desc">Choux ring, praline mousseline cream</div></div><div class="item-price">£8.50</div></div>
+            </div>
+
+            <div class="menu-category">
+                <h2 class="menu-category-title">Sunday Specials</h2>
+                <p class="menu-category-sub">One-day-only bakes</p>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Victoria Sponge</div><div class="item-desc">Jam, buttercream, dusted icing sugar</div><div class="item-tags"><span class="item-tag">Sunday Only</span></div></div><div class="item-price">£32</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Tarte Tatin</div><div class="item-desc">Upside-down caramel apple, buttery pastry</div><div class="item-tags"><span class="item-tag">Sunday Only</span></div></div><div class="item-price">£14</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Croissant Loaf</div><div class="item-desc">Laminated loaf, sliced, serves 4</div></div><div class="item-price">£12</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Afternoon Tea Set</div><div class="item-desc">Scones, finger sandwiches, 4 patisseries, tea</div><div class="item-tags"><span class="item-tag">For Two</span></div></div><div class="item-price">£28</div></div>
+            </div>
+
+            <div class="menu-category">
+                <h2 class="menu-category-title">Ordering Info</h2>
+                <p class="menu-category-sub">Good to know</p>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Custom Cakes</div><div class="item-desc">48-hour notice required, minimum £45</div></div><div class="item-price">POA</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Bulk / Corporate Orders</div><div class="item-desc">10% discount on orders over £150</div></div><div class="item-price">POA</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Same-Day Delivery</div><div class="item-desc">Order before 11 AM, Karachi only</div></div><div class="item-price">£4</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Special Packaging</div><div class="item-desc">Branded box, ribbon, message card</div></div><div class="item-price">£3.50</div></div>
+                <div class="menu-item"><div class="item-left"><div class="item-name">Contact</div><div class="item-desc">hello@londonbakers.pk · +92 21 34567890</div></div></div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="index.html" class="logo">London Bakers & Sweets</a>
+            <p>Bringing the authentic taste of London's finest bakeries to your doorstep, since 2012.</p>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h5>Explore</h5>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">Our Story</a></li>
+                <li><a href="menu.html">Full Menu</a></li>
+                <li><a href="gifts.html">Gift Shop</a></li>
+                <li><a href="hamper.html">Luxury Hampers</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h5>Categories</h5>
+            <ul>
+                <li><a href="cakes.html">Artisan Cakes</a></li>
+                <li><a href="cookies.html">Gourmet Cookies</a></li>
+                <li><a href="croissant.html">Butter Croissants</a></li>
+                <li><a href="donuts.html">Luxury Donuts</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h5>Contact</h5>
+            <div class="contact-item"><i class="fa fa-map-marker-alt"></i><span>45-C, Zamzama Blvd, DHA Phase V, Karachi</span></div>
+            <div class="contact-item"><i class="fa fa-phone"></i><span>+92 21 34567890</span></div>
+            <div class="contact-item"><i class="fa fa-envelope"></i><span>hello@londonbakers.pk</span></div>
+            <div class="open-badge"><span class="open-dot"></span>Open: 8:00 AM – 11:30 PM</div>
+        </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 London Bakers &amp; Sweets. All Rights Reserved.</div>
+</footer>
+
+<script>
+    window.addEventListener('scroll', () => {
+        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            this.classList.add('active');
+            document.getElementById('tab-' + this.dataset.tab).classList.add('active');
+        });
+    });
+</script>
+
+</body>
+</html>

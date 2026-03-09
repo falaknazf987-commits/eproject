@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit Tarts — London Bakers & Sweets</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="shortcut icon" href="logo.png" type="image/x-icon">
+    <style>
+        :root {
+            --pink: #ffb7c5;
+            --gold: #c5a059;
+            --brown: #3d2b1f;
+            --cream: #fff9f5;
+            --warm-white: #fffdf9;
+            --muted: #7a6457;
+            --glass: rgba(255,253,249,0.93);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Cormorant Garamond', serif; background: var(--cream); color: var(--brown); overflow-x: hidden; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--cream); }
+        ::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 10px; }
+
+        /* ─── NAV ─── */
+        nav {
+            position: fixed; top: 0; width: 100%; height: 85px;
+            background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 7%; z-index: 1000;
+            border-bottom: 1px solid rgba(197,160,89,0.15); transition: box-shadow 0.3s;
+        }
+        nav.scrolled { box-shadow: 0 4px 30px rgba(61,43,31,0.08); }
+        .logo { font-family: 'Great Vibes', cursive; font-size: 2.2rem; color: var(--gold); text-decoration: none; letter-spacing: 1px; }
+        .nav-links { display: flex; list-style: none; gap: 28px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--brown); font-family: 'Cormorant Garamond', serif; font-size: 0.88rem; letter-spacing: 2px; text-transform: uppercase; position: relative; transition: color 0.3s; }
+        .nav-links a::after { content: ''; position: absolute; left: 0; bottom: -5px; width: 0%; height: 1px; background: var(--gold); transition: width 0.35s ease; }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a.active { color: var(--gold); }
+        .nav-links a.active::after { width: 100%; }
+        .dropdown { position: relative; }
+        .dropdown-menu { position: absolute; top: calc(100% + 15px); left: 0; background: var(--warm-white); min-width: 210px; border: 1px solid rgba(197,160,89,0.2); border-radius: 8px; padding: 10px 0; list-style: none; opacity: 0; visibility: hidden; transform: translateY(10px); transition: 0.35s cubic-bezier(0.165,0.84,0.44,1); box-shadow: 0 20px 50px rgba(61,43,31,0.1); }
+        .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-menu li a { display: block; padding: 11px 22px; font-size: 0.85rem; letter-spacing: 1px; transition: 0.25s; }
+        .dropdown-menu li a:hover { color: var(--gold); padding-left: 28px; background: rgba(255,183,197,0.06); }
+
+        /* ─── HERO BANNER ─── */
+        .page-hero {
+            height: 360px; display: flex; align-items: flex-end; padding: 0 7% 60px;
+            background:
+                linear-gradient(to bottom, rgba(255,249,245,0) 0%, rgba(255,249,245,0.88) 100%),
+                url('https://images.unsplash.com/photo-1488477181946-6428a0291777?q=80&w=1400') center/cover no-repeat;
+            margin-top: 85px; position: relative;
+        }
+        .page-hero::before { content: ''; position: absolute; inset: 0; background: rgba(255,249,245,0.22); }
+        .page-hero-content { position: relative; z-index: 2; }
+        .page-hero-content .eyebrow { font-size: 0.78rem; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+        .page-hero-content h1 { font-family: 'Playfair Display', serif; font-size: 3.8rem; font-weight: 400; line-height: 1.1; color: var(--brown); }
+        .page-hero-content h1 em { color: var(--pink); font-style: italic; }
+        .page-hero-content p { font-size: 1.1rem; color: var(--muted); margin-top: 10px; font-weight: 300; }
+
+        /* ─── SECTION ─── */
+        .tarts-section { padding: 90px 7% 120px; }
+        .section-header { text-align: center; margin-bottom: 70px; }
+        .section-header .rule { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 14px; }
+        .section-header .rule::before, .section-header .rule::after { content: ''; flex: 1; max-width: 90px; height: 1px; }
+        .section-header .rule::before { background: linear-gradient(to right, transparent, var(--gold)); }
+        .section-header .rule::after  { background: linear-gradient(to left,  transparent, var(--gold)); }
+        .section-header .rule span { color: var(--gold); font-size: 1rem; }
+        .section-header h2 { font-family: 'Playfair Display', serif; font-size: 2.6rem; font-weight: 400; margin-bottom: 12px; }
+        .section-header p { color: var(--muted); font-size: 1.1rem; font-weight: 300; }
+
+        /* ─── GRID ─── */
+        .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+        .product-card { background: var(--warm-white); border-radius: 16px; overflow: hidden; border: 1px solid rgba(197,160,89,0.12); transition: transform 0.4s ease, box-shadow 0.4s ease; cursor: pointer; animation: fadeUp 0.7s both; }
+        .product-card:nth-child(1) { animation-delay: 0.05s; }
+        .product-card:nth-child(2) { animation-delay: 0.15s; }
+        .product-card:nth-child(3) { animation-delay: 0.25s; }
+        .product-card:nth-child(4) { animation-delay: 0.35s; }
+        .product-card:nth-child(5) { animation-delay: 0.45s; }
+        .product-card:nth-child(6) { animation-delay: 0.55s; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 30px 60px rgba(61,43,31,0.12); }
+        .product-img-wrap { position: relative; overflow: hidden; height: 260px; }
+        .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; }
+        .product-card:hover .product-img-wrap img { transform: scale(1.08); }
+        .product-badge { position: absolute; top: 16px; right: 16px; background: rgba(255,253,249,0.92); color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; padding: 5px 12px; border-radius: 50px; border: 1px solid rgba(197,160,89,0.3); }
+        .product-body { padding: 26px 28px 30px; }
+        .product-body h5 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 600; color: var(--brown); margin-bottom: 6px; }
+        .product-body p { font-size: 0.95rem; color: var(--muted); font-weight: 300; margin-bottom: 22px; line-height: 1.6; }
+        .product-footer { display: flex; justify-content: space-between; align-items: center; }
+        .product-price { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--gold); }
+        .btn-order { display: inline-block; padding: 11px 28px; background: transparent; color: var(--brown); border: 1px solid rgba(61,43,31,0.3); border-radius: 50px; font-family: 'Cormorant Garamond', serif; font-size: 0.82rem; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: 0.35s ease; }
+        .btn-order:hover { background: var(--pink); border-color: var(--pink); color: white; box-shadow: 0 8px 20px rgba(255,183,197,0.4); }
+
+        /* ─── MODAL ─── */
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(61,43,31,0.55); backdrop-filter: blur(6px); z-index: 2000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.35s; }
+        .modal-backdrop.open { opacity: 1; pointer-events: all; }
+        .modal-box { background: var(--warm-white); border-radius: 20px; width: 90%; max-width: 540px; overflow: hidden; transform: translateY(30px) scale(0.97); transition: 0.4s cubic-bezier(0.165,0.84,0.44,1); box-shadow: 0 40px 80px rgba(61,43,31,0.2); }
+        .modal-backdrop.open .modal-box { transform: translateY(0) scale(1); }
+        .modal-img { width: 100%; height: 230px; object-fit: cover; }
+        .modal-content { padding: 32px 36px 36px; }
+        .modal-content .modal-eyebrow { font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+        .modal-content h3 { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 400; margin-bottom: 20px; color: var(--brown); }
+        .modal-detail-block { margin-bottom: 16px; }
+        .modal-detail-block .detail-label { font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 5px; }
+        .modal-detail-block p { font-size: 0.95rem; color: var(--muted); line-height: 1.7; font-weight: 300; }
+        .modal-divider { height: 1px; background: rgba(61,43,31,0.08); margin: 18px 0; }
+        .modal-pricing { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+        .modal-pricing .price-main { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--brown); }
+        .modal-pricing .weight { font-size: 0.85rem; color: var(--muted); font-weight: 300; }
+        .modal-actions { display: flex; gap: 12px; }
+        .btn-confirm { flex: 1; padding: 14px; background: var(--pink); color: white; border: none; border-radius: 50px; font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: 0.3s; }
+        .btn-confirm:hover { background: var(--brown); box-shadow: 0 10px 25px rgba(61,43,31,0.2); }
+        .btn-cancel { padding: 14px 22px; background: transparent; border: 1px solid rgba(61,43,31,0.2); border-radius: 50px; color: var(--muted); font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; cursor: pointer; transition: 0.3s; }
+        .btn-cancel:hover { border-color: var(--brown); color: var(--brown); }
+
+        /* ─── FOOTER ─── */
+        footer { background: var(--brown); color: #d4c4b8; padding: 80px 7% 40px; border-top: 1px solid rgba(197,160,89,0.1); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.6fr; gap: 50px; padding-bottom: 50px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+        .footer-brand .logo { font-size: 2rem; color: var(--pink); display: block; margin-bottom: 16px; }
+        .footer-brand p { font-size: 0.92rem; line-height: 1.85; color: #a89485; }
+        .footer-social { display: flex; gap: 12px; margin-top: 22px; }
+        .footer-social a { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,183,197,0.3); display: flex; align-items: center; justify-content: center; color: var(--pink); font-size: 0.82rem; text-decoration: none; transition: 0.3s; }
+        .footer-social a:hover { background: var(--pink); color: white; border-color: var(--pink); }
+        .footer-col h5 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--pink); margin-bottom: 22px; font-weight: 400; letter-spacing: 1px; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: #a89485; text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
+        .footer-col ul li a:hover { color: var(--pink); padding-left: 5px; }
+        .newsletter-form { display: flex; border-radius: 50px; overflow: hidden; border: 1px solid rgba(197,160,89,0.25); margin-top: 4px; }
+        .newsletter-form input { flex: 1; padding: 13px 20px; background: rgba(255,255,255,0.05); border: none; color: white; font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; outline: none; }
+        .newsletter-form input::placeholder { color: #7a6457; }
+        .newsletter-form button { padding: 13px 22px; background: var(--pink); border: none; color: white; font-family: 'Cormorant Garamond', serif; font-size: 0.82rem; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: 0.3s; }
+        .newsletter-form button:hover { background: var(--gold); }
+        .footer-bottom { text-align: center; padding-top: 36px; font-size: 0.82rem; color: #5a4b41; letter-spacing: 1px; }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1024px) { .product-grid { grid-template-columns: repeat(2,1fr); } .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; } }
+        @media (max-width: 650px) { .product-grid { grid-template-columns: 1fr; } .nav-links { display: none; } .page-hero-content h1 { font-size: 2.4rem; } .footer-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="navbar">
+    <a href="index.html" class="logo">London Bakers & Sweets</a>
+    <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li class="dropdown">
+            <a href="#" class="active">Sweets <i class="fa fa-chevron-down" style="font-size:0.6rem;margin-left:3px;"></i></a>
+            <ul class="dropdown-menu">
+                <li><a href="cakes.html">Artisan Cakes</a></li>
+                <li><a href="cookies.html">Gourmet Cookies</a></li>
+                <li><a href="donuts.html">Luxury Donuts</a></li>
+                <li><a href="tarts.html" class="active">Fruit Tarts</a></li>
+            </ul>
+        </li>
+        <li class="dropdown">
+            <a href="#">Savoury <i class="fa fa-chevron-down" style="font-size:0.6rem;margin-left:3px;"></i></a>
+            <ul class="dropdown-menu">
+                <li><a href="croissant.html">Butter Croissants</a></li>
+                <li><a href="sandwiches.html">Club Sandwiches</a></li>
+                <li><a href="pizzapuff.html">Pizza Puffs</a></li>
+            </ul>
+        </li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="gifts.html">Gifts</a></li>
+        <li><a href="hamper.html">Hampers</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="order.html">ATC</a></li>
+    </ul>
+</nav>
+
+
+<!-- ─── HERO BANNER ─── -->
+<div class="page-hero">
+    <div class="page-hero-content">
+        <p class="eyebrow">London Bakers & Sweets</p>
+        <h1>French <em>Tarts & Pies</em></h1>
+        <p>Buttery crusts paired with silky-smooth, exquisite fillings.</p>
+    </div>
+</div>
+
+<!-- ─── TARTS SECTION ─── -->
+<section class="tarts-section">
+    <div class="section-header">
+        <div class="rule"><span>✦</span></div>
+        <h2>Tart Collection</h2>
+        <p>Each tart shell baked blind in house, filled and finished to order.</p>
+    </div>
+
+    <div class="product-grid">
+
+        <div class="product-card" onclick="openModal(0)">
+            <div class="product-img-wrap">
+                <img src="Fresh Fruit Tart.jpg" alt="Fresh Fruit Tart"
+                     onerror="this.src='https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80'">
+                <span class="product-badge">Seasonal</span>
+            </div>
+            <div class="product-body">
+                <h5>Fresh Fruit Tart</h5>
+                <p>Silky pastry cream topped with a vibrant arrangement of seasonal fruits.</p>
+                <div class="product-footer">
+                    <span class="product-price">£12.50 · 250g</span>
+                    <button class="btn-order">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card" onclick="openModal(1)">
+            <div class="product-img-wrap">
+                <img src="Lemon Meringue.jpg" alt="Lemon Meringue"
+                     onerror="this.src='https://images.unsplash.com/photo-1519915028121-7d3463d20b13?w=600&q=80'">
+                <span class="product-badge">Bestseller</span>
+            </div>
+            <div class="product-body">
+                <h5>Lemon Meringue</h5>
+                <p>Zesty lemon curd in a crisp shell, crowned with toasted Italian meringue.</p>
+                <div class="product-footer">
+                    <span class="product-price">£14.00 · 300g</span>
+                    <button class="btn-order">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card" onclick="openModal(2)">
+            <div class="product-img-wrap">
+                <img src="Dark Chocolate Ganache.jpg" alt="Dark Chocolate Ganache"
+                     onerror="this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80'">
+                <span class="product-badge">Signature</span>
+            </div>
+            <div class="product-body">
+                <h5>Dark Chocolate Ganache</h5>
+                <p>70% cocoa silk set in a deep chocolate pastry crust — pure indulgence.</p>
+                <div class="product-footer">
+                    <span class="product-price">£15.50 · 220g</span>
+                    <button class="btn-order">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card" onclick="openModal(3)">
+            <div class="product-img-wrap">
+                <img src="Classic Apple Tart.jpg" alt="Classic Apple Tart"
+                     onerror="this.src='https://images.unsplash.com/photo-1562440499-64c9a111f713?w=600&q=80'">
+            </div>
+            <div class="product-body">
+                <h5>Classic Apple Tart</h5>
+                <p>Caramelised apples fanned over almond cream with a cinnamon apricot glaze.</p>
+                <div class="product-footer">
+                    <span class="product-price">£11.00 · 400g</span>
+                    <button class="btn-order">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card" onclick="openModal(4)">
+            <div class="product-img-wrap">
+                <img src="Salted Caramel Pecan.jpg" alt="Salted Caramel Pecan"
+                     onerror="this.src='https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?w=600&q=80'">
+                <span class="product-badge">New</span>
+            </div>
+            <div class="product-body">
+                <h5>Salted Caramel Pecan</h5>
+                <p>Crunchy roasted pecans nestled in buttery house-made salted caramel.</p>
+                <div class="product-footer">
+                    <span class="product-price">£16.00 · 350g</span>
+                    <button class="btn-order">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card" onclick="openModal(5)">
+            <div class="product-img-wrap">
+                <img src="Espresso Mocha Tart.jpg" alt="Espresso Mocha Tart"
+                     onerror="this.src='https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&q=80'">
+            </div>
+            <div class="product-body">
+                <h5>Espresso Mocha Tart</h5>
+                <p>Rich coffee mousse with a dark chocolate base — a caffeine lover's dream.</p>
+                <div class="product-footer">
+                    <span class="product-price">£13.50 · 280g</span>
+                    <button class="btn-order">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ─── MODAL ─── -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOutside(event)">
+    <div class="modal-box">
+        <img id="modalImg" src="" alt="" class="modal-img">
+        <div class="modal-content">
+            <p class="modal-eyebrow">Order Details</p>
+            <h3 id="modalTitle"></h3>
+            <div class="modal-detail-block">
+                <span class="detail-label">Ingredients</span>
+                <p id="modalIngredients"></p>
+            </div>
+            <div class="modal-detail-block">
+                <span class="detail-label">Nutrition (per tart)</span>
+                <p id="modalNutrition"></p>
+            </div>
+            <div class="modal-divider"></div>
+            <div class="modal-pricing">
+                <div class="price-main" id="modalPrice"></div>
+                <div class="weight" id="modalWeight"></div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-confirm" onclick="closeModal()">Add to Order</button>
+                <button class="btn-cancel" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="index.html" class="logo">London Bakers & Sweets</a>
+            <p>Bringing the authentic taste of London's finest bakeries to your doorstep, since 2012.</p>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h5>Quick Links</h5>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">Our Story</a></li>
+                <li><a href="menu.html">Full Menu</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h5>Shop</h5>
+            <ul>
+                <li><a href="cakes.html">Cakes</a></li>
+                <li><a href="tarts.html">Tarts</a></li>
+                <li><a href="cookies.html">Cookies</a></li>
+                <li><a href="donuts.html">Donuts</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h5>Join the Sweet List</h5>
+            <p style="color:#7a6457;font-size:0.88rem;margin-bottom:16px;">Be first to know about seasonal specials and new arrivals.</p>
+            <form class="newsletter-form" onsubmit="return false;">
+                <input type="email" placeholder="Your email address">
+                <button type="submit">Join</button>
+            </form>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2026 London Bakers &amp; Sweets. All Rights Reserved.
+    </div>
+</footer>
+
+<script>
+    const products = [
+        {
+            title: 'Fresh Fruit Tart',
+            img: 'Fresh Fruit Tart.jpg',
+            fallback: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800&q=80',
+            ingredients: 'Shortcrust pastry, vanilla pastry cream, seasonal mixed fruits, apricot glaze.',
+            nutrition: 'Calories: 320 kcal | Fat: 14g | Sugar: 22g | Protein: 5g',
+            price: '£12.50',
+            weight: '250g per tart'
+        },
+        {
+            title: 'Lemon Meringue',
+            img: 'Lemon Meringue.jpg',
+            fallback: 'https://images.unsplash.com/photo-1519915028121-7d3463d20b13?w=800&q=80',
+            ingredients: 'Shortcrust pastry, fresh lemon curd (lemon, eggs, butter, sugar), Italian meringue.',
+            nutrition: 'Calories: 340 kcal | Fat: 13g | Sugar: 28g | Protein: 4g',
+            price: '£14.00',
+            weight: '300g per tart'
+        },
+        {
+            title: 'Dark Chocolate Ganache',
+            img: 'Dark Chocolate Ganache.jpg',
+            fallback: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&q=80',
+            ingredients: '70% Valrhona dark chocolate, double cream, cocoa pastry crust, sea salt flakes.',
+            nutrition: 'Calories: 420 kcal | Fat: 26g | Sugar: 18g | Protein: 5g',
+            price: '£15.50',
+            weight: '220g per tart'
+        },
+        {
+            title: 'Classic Apple Tart',
+            img: 'Classic Apple Tart.jpg',
+            fallback: 'https://images.unsplash.com/photo-1562440499-64c9a111f713?w=800&q=80',
+            ingredients: 'Bramley apples, almond frangipane, shortcrust pastry, cinnamon, apricot glaze.',
+            nutrition: 'Calories: 380 kcal | Fat: 18g | Sugar: 24g | Protein: 4g',
+            price: '£11.00',
+            weight: '400g per tart'
+        },
+        {
+            title: 'Salted Caramel Pecan',
+            img: 'Salted Caramel Pecan.jpg',
+            fallback: 'https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?w=800&q=80',
+            ingredients: 'Roasted pecans, house caramel (sugar, cream, butter), Maldon sea salt, shortcrust pastry.',
+            nutrition: 'Calories: 460 kcal | Fat: 28g | Sugar: 26g | Protein: 4g',
+            price: '£16.00',
+            weight: '350g per tart'
+        },
+        {
+            title: 'Espresso Mocha Tart',
+            img: 'Espresso Mocha Tart.jpg',
+            fallback: 'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=800&q=80',
+            ingredients: 'Double-shot espresso, dark chocolate mousse, cocoa pastry crust, cocoa dusting.',
+            nutrition: 'Calories: 390 kcal | Fat: 22g | Sugar: 20g | Protein: 5g',
+            price: '£13.50',
+            weight: '280g per tart'
+        }
+    ];
+
+    function openModal(i) {
+        const p = products[i];
+        document.getElementById('modalTitle').textContent = p.title;
+        document.getElementById('modalIngredients').textContent = p.ingredients;
+        document.getElementById('modalNutrition').textContent = p.nutrition;
+        document.getElementById('modalPrice').textContent = p.price;
+        document.getElementById('modalWeight').textContent = p.weight;
+        const img = document.getElementById('modalImg');
+        img.src = p.img; img.alt = p.title;
+        img.onerror = function() { this.src = p.fallback; };
+        document.getElementById('modalBackdrop').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        document.getElementById('modalBackdrop').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    function closeModalOutside(e) {
+        if (e.target === document.getElementById('modalBackdrop')) closeModal();
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    window.addEventListener('scroll', () => {
+        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+    });
+</script>
+
+</body>
+</html>
